@@ -1,0 +1,1 @@
+int main(void) { int n42 = 0; n42++; return 0; }

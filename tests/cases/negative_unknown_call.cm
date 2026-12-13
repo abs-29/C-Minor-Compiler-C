@@ -1,0 +1,5 @@
+
+int main(void) {
+missing();
+    return 0;
+}

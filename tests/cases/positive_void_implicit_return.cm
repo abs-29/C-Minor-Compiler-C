@@ -1,0 +1,6 @@
+void noop(void){int a=1;}
+
+int main(void) {
+noop();
+    return 0;
+}

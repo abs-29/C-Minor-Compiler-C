@@ -1,0 +1,7 @@
+bash tests/run_tests.sh
+Stage test cases: 89 passed, 0 failed
+Boundary cases: 5/5 passed
+Independent malformed inputs (5-sec timeout): 100/100 rejected
+SKIP official native execution tests: LLVM llc or GCC not installed
+WARNING: SRS native backend acceptance is NOT verified
+Total failures: 0

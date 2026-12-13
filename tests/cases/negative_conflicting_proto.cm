@@ -1,0 +1,5 @@
+int f(int);void f(int);
+int main(void) {
+
+    return 0;
+}

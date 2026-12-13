@@ -1,0 +1,70 @@
+Function [1:1-14:2] name=main return=int
+  Block [1:16-14:2]
+    Decl [2:5-2:17] name=sum
+      Number [2:15-2:16] value=0
+    Decl [3:5-3:21] name=touched
+      Number [3:19-3:20] value=0
+    For [4:5-8:6]
+      Decl [4:10-4:20] name=i
+        Number [4:18-4:19] value=1
+      Binary [4:21-4:27] op=<=
+        Var [4:21-4:22] name=i
+        Number [4:26-4:27] value=5
+      Assign [4:29-4:38]
+        Var [4:29-4:30] name=i
+        Binary [4:33-4:38] op=+
+          Var [4:33-4:34] name=i
+          Number [4:37-4:38] value=1
+      Block [4:40-8:6]
+        If [5:9-5:30]
+          Binary [5:13-5:19] op===
+            Var [5:13-5:14] name=i
+            Number [5:18-5:19] value=3
+          Continue [5:21-5:30]
+        Block [6:9-6:40]
+          Decl [6:11-6:23] name=sum
+            Number [6:21-6:22] value=9
+          ExprStmt [6:24-6:38]
+            Assign [6:24-6:37]
+              Var [6:24-6:27] name=sum
+              Binary [6:30-6:37] op=+
+                Var [6:30-6:33] name=sum
+                Number [6:36-6:37] value=1
+        ExprStmt [7:9-7:23]
+          Assign [7:9-7:22]
+            Var [7:9-7:12] name=sum
+            Binary [7:15-7:22] op=+
+              Var [7:15-7:18] name=sum
+              Var [7:21-7:22] name=i
+    If [9:5-9:38]
+      Binary [9:9-9:27] op=&&
+        Number [9:9-9:10] value=0
+        Paren [9:14-9:27]
+          Assign [9:15-9:26]
+            Var [9:15-9:22] name=touched
+            Number [9:25-9:26] value=1
+      Return [9:29-9:38]
+        Number [9:36-9:37] value=1
+    If [10:5-10:34]
+      Binary [10:9-10:27] op=||
+        Number [10:9-10:10] value=1
+        Paren [10:14-10:27]
+          Assign [10:15-10:26]
+            Var [10:15-10:22] name=touched
+            Number [10:25-10:26] value=2
+      Block [10:29-10:34]
+        Empty [10:31-10:32]
+    If [11:5-11:29]
+      Binary [11:9-11:18] op=!=
+        Var [11:9-11:12] name=sum
+        Number [11:16-11:18] value=12
+      Return [11:20-11:29]
+        Number [11:27-11:28] value=1
+    If [12:5-12:32]
+      Binary [12:9-12:21] op=!=
+        Var [12:9-12:16] name=touched
+        Number [12:20-12:21] value=0
+      Return [12:23-12:32]
+        Number [12:30-12:31] value=1
+    Return [13:5-13:14]
+      Number [13:12-13:13] value=0

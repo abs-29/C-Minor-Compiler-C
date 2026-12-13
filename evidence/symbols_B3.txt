@@ -1,0 +1,6 @@
+ID  NAME                 KIND       SCOPE  LOCATION  TYPE / SIGNATURE
+0   main                 function   0      1:1      int (0 int args) defined; resolved uses: none
+1   sum                  local      1      2:5      int (symbol v1); resolved uses: 7:9 7:15 11:9
+2   touched              local      1      3:5      int (symbol v2); resolved uses: 9:15 10:15 12:9
+3   i                    local      2      4:10     int (symbol v3); resolved uses: 4:21 4:29 4:33 5:13 7:21
+4   sum                  local      4      6:11     int (symbol v4); resolved uses: 6:24 6:30

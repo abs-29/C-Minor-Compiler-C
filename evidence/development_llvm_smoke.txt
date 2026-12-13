@@ -1,0 +1,44 @@
+LLVM IR development validation only (Clang 17). This does NOT replace official llc backend.
+Source is compiled with student C compiler to .ll; Clang consumes .ll as IR, never .cm as C.
+Local result: 40/40 process exit 0
+
+PASS positive_arithmetic.cm ir_compile=[0, 0] exit=0
+PASS positive_assignment_chain.cm ir_compile=[0, 0] exit=0
+PASS positive_block_depth_16.cm ir_compile=[0, 0] exit=0
+PASS positive_boolean_comparison.cm ir_compile=[0, 0] exit=0
+PASS positive_boolean_values.cm ir_compile=[0, 0] exit=0
+PASS positive_comment_boundaries.cm ir_compile=[0, 0] exit=0
+PASS positive_comparisons.cm ir_compile=[0, 0] exit=0
+PASS positive_dangling_else.cm ir_compile=[0, 0] exit=0
+PASS positive_division_remainder.cm ir_compile=[0, 0] exit=0
+PASS positive_early_return.cm ir_compile=[0, 0] exit=0
+PASS positive_empty_statements.cm ir_compile=[0, 0] exit=0
+PASS positive_for_missing_condition.cm ir_compile=[0, 0] exit=0
+PASS positive_for_missing_init.cm ir_compile=[0, 0] exit=0
+PASS positive_for_missing_update.cm ir_compile=[0, 0] exit=0
+PASS positive_for_scope_reuse.cm ir_compile=[0, 0] exit=0
+PASS positive_for_sum.cm ir_compile=[0, 0] exit=0
+PASS positive_forward_proto_unnamed.cm ir_compile=[0, 0] exit=0
+PASS positive_function_param_shadow.cm ir_compile=[0, 0] exit=0
+PASS positive_long_name.cm ir_compile=[0, 0] exit=0
+PASS positive_main_return_expr.cm ir_compile=[0, 0] exit=0
+PASS positive_mutual_recursion.cm ir_compile=[0, 0] exit=0
+PASS positive_nested_calls.cm ir_compile=[0, 0] exit=0
+PASS positive_nested_for_loops.cm ir_compile=[0, 0] exit=0
+PASS positive_operand_sequence.cm ir_compile=[0, 0] exit=0
+PASS positive_parentheses.cm ir_compile=[0, 0] exit=0
+PASS positive_scope_shadow.cm ir_compile=[0, 0] exit=0
+PASS positive_short_and_skip.cm ir_compile=[0, 0] exit=0
+PASS positive_short_and_take.cm ir_compile=[0, 0] exit=0
+PASS positive_short_or_skip.cm ir_compile=[0, 0] exit=0
+PASS positive_short_or_take.cm ir_compile=[0, 0] exit=0
+PASS positive_signed_division.cm ir_compile=[0, 0] exit=0
+PASS positive_single_and_double_eq.cm ir_compile=[0, 0] exit=0
+PASS positive_six_args.cm ir_compile=[0, 0] exit=0
+PASS positive_subtraction_order.cm ir_compile=[0, 0] exit=0
+PASS positive_unary_plus_minus.cm ir_compile=[0, 0] exit=0
+PASS positive_void_function_call.cm ir_compile=[0, 0] exit=0
+PASS positive_void_implicit_return.cm ir_compile=[0, 0] exit=0
+PASS positive_while_break.cm ir_compile=[0, 0] exit=0
+PASS positive_while_continue.cm ir_compile=[0, 0] exit=0
+PASS positive_while_sum.cm ir_compile=[0, 0] exit=0

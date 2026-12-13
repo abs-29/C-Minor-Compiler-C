@@ -1,0 +1,5 @@
+
+int main(void) {
+int/**/n=5;/* /x/ */if(n!=5)return 1; // end
+    return 0;
+}

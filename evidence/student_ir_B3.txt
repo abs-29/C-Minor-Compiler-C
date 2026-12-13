@@ -1,0 +1,62 @@
+function main:
+  store v1, 0
+  store v2, 0
+  store v3, 1
+  L0:
+  t0 = load v3
+  t1 = t0 <= 5
+  ifzero t1 goto L2
+  t2 = load v3
+  t3 = t2 == 3
+  ifzero t3 goto L3
+  goto L1
+  L3:
+  store v4, 9
+  t4 = load v4
+  t5 = t4 + 1
+  store v4, t5
+  t6 = load v1
+  t7 = load v3
+  t8 = t6 + t7
+  store v1, t8
+  L1:
+  t9 = load v3
+  t10 = t9 + 1
+  store v3, t10
+  goto L0
+  L2:
+  ifzero 0 goto L7
+  store v2, 1
+  ifzero 1 goto L7
+  t11 = 1
+  goto L8
+  L7:
+  t11 = 0
+  L8:
+  ifzero t11 goto L5
+  return 1
+  L5:
+  ifzero 1 goto L11
+  t12 = 1
+  goto L13
+  L11:
+  store v2, 2
+  ifzero 2 goto L12
+  t12 = 1
+  goto L13
+  L12:
+  t12 = 0
+  L13:
+  ifzero t12 goto L9
+  L9:
+  t13 = load v1
+  t14 = t13 != 12
+  ifzero t14 goto L14
+  return 1
+  L14:
+  t15 = load v2
+  t16 = t15 != 0
+  ifzero t16 goto L16
+  return 1
+  L16:
+  return 0

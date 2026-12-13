@@ -1,0 +1,1 @@
+tests/cases/negative_duplicate_local.cm:3:9: error [NAME_ERROR]: 'x' already declared in this scope

@@ -1,0 +1,19 @@
+# Locally generated compiler artifacts
+*.o
+*.s
+*.ll
+*.exe
+/demo
+/cminorcc
+
+# OS / editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
+
+# Keep reviewed IR evidence in the repository
+!evidence/*.ll

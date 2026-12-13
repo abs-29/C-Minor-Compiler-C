@@ -1,0 +1,10 @@
+Environment:
+Linux 6.18.57 x86_64
+C compiler:
+gcc (Debian 14.2.0-19) 14.2.0
+LLVM frontend (development-only):
+clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)
+Approved LLVM llc:
+NOT INSTALLED
+Make:
+GNU Make 4.4.1

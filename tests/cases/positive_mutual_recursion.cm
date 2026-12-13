@@ -1,0 +1,8 @@
+int even(int n);int odd(int n);
+
+int main(void) {
+if(even(8)!=1)return 1;if(odd(8)!=0)return 1;
+    return 0;
+}
+int even(int n){if(n==0)return 1;return odd(n-1);}
+int odd(int n){if(n==0)return 0;return even(n-1);}
