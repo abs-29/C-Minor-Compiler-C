@@ -99,6 +99,3 @@ Exit codes: **0** success, **1** source/I/O/backend failure, **2** command misus
 
 See `docs/Language_Guide.md` for fuller restrictions and `docs/Test_Status.md` for acceptance limitations.
 
-## 8. Academic integrity
-
-This is a learning implementation developed with AI assistance. The SRS specifically requires disclosing AI help according to the course policy (EXT-009). **Review all logic yourself before submission; do not present untested requirements as satisfied.** See `docs/Academic_Integrity.md`.
