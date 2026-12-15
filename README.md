@@ -6,11 +6,34 @@ https://github.com/imusshas/compiler-construction/blob/main/project/C_Minor_Comp
 
 The source language is **C Minor**, not all of modern C. The compiler reads one `.cm` or `.c` file, checks it, produces independent student IR, lowers that IR to LLVM text IR, and invokes the approved `llc` backend to produce x86-64 Linux assembly. GCC is only used to **build this compiler** or to assemble/link the generated assembly. **Original C Minor input is never passed to GCC/Clang as C source.**
 
+## Browser interface: C Minor Studio (new)
+
+A functional browser-based playground is available for this C compiler. The local HTTP backend (`src/webui.c`) is written in **C11** and directly runs `./cminorcc`; no Python or Node server is needed. The frontend (`web/`) is plain HTML/CSS/JavaScript.
+
+**Mac / VS Code:**
+
+```bash
+make ui CC=clang
+./webui
+```
+
+**Ubuntu / WSL:**
+
+```bash
+make ui
+./webui
+```
+
+Open **http://127.0.0.1:8787** in a browser. The UI lets you edit and download `.cm` code, choose four examples, inspect all seven pipeline stages, read real compiler errors and export the results. Stage checks and LLVM IR work without `llc`; emitting final Linux assembly requires the approved `llc` backend. **Run `make web-check`** for a functional API smoke test. This is a **local-only interface**, not a hosted GitHub Pages demo. See [`docs/WEB_UI_BN.md`](docs/WEB_UI_BN.md) for Bangla instructions.
+
 ## 1. Project files
 
 | File | Purpose |
 |---|---|
 | `src/common.h` | Shared tokens, AST, symbols and IR types |
+| `src/webui.c` | Local C11 HTTP server for real compiler stages |
+| `web/` | Interactive browser editor, UI styles and behavior |
+| `docs/WEB_UI_BN.md` | Step-by-step Bangla Mac/Linux UI guide |
 | `src/main.c` | Command-line driver, file I/O, LLVM tool launch |
 | `src/lexer.c` | Handwritten tokenizer |
 | `src/parser.c` | Recursive-descent parser and AST printing |

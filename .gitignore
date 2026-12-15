@@ -17,3 +17,6 @@
 
 # Keep reviewed IR evidence in the repository
 !evidence/*.ll
+
+# Local compiled web UI server
+/webui
