@@ -181,11 +181,13 @@ The [test record](docs/Test_Status.md) documents **previous local** results: **4
 
 ## Contributors and academic notes
 
-- [Abu Bokor Siddiq](https://github.com/abs-29) — repository owner and compiler project work.
-- [Shraboni Majumder Borsha](https://github.com/Shraboni2002-mjr) — [README contribution](https://github.com/abs-29/C-Minor-Compiler-C/commit/955020cb9a2441712ed5407a80ec60524a4b0a88).
-- **Tusar Ray** — project contributor (acknowledged by the repository owner).
-- **Chaity Koiry** — project contributor (acknowledged by the repository owner).
+### Project team
 
-> This is a manually maintained acknowledgement list. GitHub's automatic **Contributors** graph is calculated from attributed commits and is not controlled by README entries.
+- [Abu Bokor Siddiq](https://github.com/abs-29)
+- [Shraboni Majumder Borsha](https://github.com/Shraboni2002-mjr)
+- **Tusar Ray**
+- **Chaity Koiry**
+
+All four team members contributed equally to this project.
 
 The project follows the instructor's [C Minor Compiler SRS v1.0](https://github.com/imusshas/compiler-construction/blob/main/project/C_Minor_Compiler_SRS_v1_0.pdf). Development involved **AI assistance**; acknowledge assistance according to course rules. Read [Academic Integrity](docs/Academic_Integrity.md) before academic submission.
