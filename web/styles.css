@@ -7,3 +7,15 @@
 @media(max-width:800px){.sidebar{position:fixed;transform:translateX(-105%);transition:transform .25s ease;box-shadow:20px 0 50px #0008}.sidebar.open{transform:translateX(0)}.mobile-menu{display:grid;font-size:19px}.topbar{height:66px;padding:0 20px}.breadcrumbs{margin-right:auto;margin-left:10px}.page-content{padding:29px 18px 15px}.intro h1{font-size:32px}.pipeline-strip{overflow-x:auto}.pipeline-entry{flex-shrink:0}.pipeline-connector{min-width:20px}.info-grid{grid-template-columns:1fr}.page-footer{flex-direction:column;gap:8px}}
 @media(max-width:500px){.connection-state{font-size:0}.connection-state i{display:inline-block}.topbar-separator{display:none}.topbar-actions{gap:8px}.topbar-link{font-size:11px}.breadcrumbs{gap:8px}.breadcrumb-muted{display:none}.intro h1{font-size:29px}.intro p{font-size:11px}.editor-toolbar{gap:5px}.toolbar-left span{display:none}.sample-picker-wrap select{max-width:168px}.line-numbers{width:40px;padding-right:10px}.code-canvas pre,.code-canvas textarea{padding-left:12px}.editor-status{gap:10px;font-size:9px}.editor-actions{padding:0 12px}.primary-button{min-width:auto}.keyboard-shortcut{display:none}.info-card{gap:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Keep the workbench bounded even when LLVM/IR results contain hundreds of lines. */
+.output-body > pre{min-width:0;width:100%;height:100%;overflow:auto}
+@media(min-width:1041px){
+  .workbench{height:575px;min-height:0}
+  .pane{height:100%;min-height:0}
+  .code-editor,.output-body{height:auto;min-height:0;flex:1}
+}
+@media(max-width:1040px){
+  .workbench{height:auto}
+  .pane{height:565px;min-height:0}
+  .code-editor,.output-body{height:auto;min-height:0;flex:1}
+}
