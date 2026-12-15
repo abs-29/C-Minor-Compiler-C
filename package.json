@@ -1,0 +1,13 @@
+{
+  "name": "c-minor-compiler-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/vercel-build.mjs",
+    "test:vercel": "node --test tests/vercel-api.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

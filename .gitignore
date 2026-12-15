@@ -20,3 +20,8 @@
 
 # Local compiled web UI server
 /webui
+
+# Vercel-generated static output and native compiler
+/public/
+/bin/
+.vercel/

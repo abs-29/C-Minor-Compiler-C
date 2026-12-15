@@ -1,6 +1,9 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
+  const isLocalServer = ['localhost', '127.0.0.1'].includes(location.hostname);
+  $('execution-model-title').textContent = isLocalServer ? 'Local by design' : 'Cloud compiler';
+  $('execution-model-subtitle').textContent = isLocalServer ? 'Code runs on your machine, not in the cloud.' : 'Source is sent to Vercel to be checked by the C compiler.';
   const editor = $('source-input');
   const highlight = $('highlight-layer');
   const gutter = $('line-numbers');
@@ -134,7 +137,10 @@
       setResult(result.output, response.ok && result.ok, result.elapsed_ms ?? Math.round(performance.now() - start), result.exit_code ?? '?', result.truncated);
       if (!response.ok) toast(result.error || 'Compilation failed.');
     } catch (err) {
-      setResult(`Cannot reach the compiler server.\n\n${err.message}\n\nMake sure you started it with:\n\n    make webui\n    ./webui\n\nThen open http://127.0.0.1:8787`, false, Math.round(performance.now()-start), '—', false);
+      const instructions = isLocalServer
+        ? 'Start the local compiler with: make ui && ./webui'
+        : 'The hosted compiler API is unavailable. Check the Vercel Functions logs and build settings.';
+      setResult(`Cannot reach the compiler server.\n\n${err.message}\n\n${instructions}`, false, Math.round(performance.now()-start), '—', false);
       toast('Could not connect to the compiler server.');
     } finally {
       isRunning = false;

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
+  "functions": {
+    "api/compile.js": {
+      "includeFiles": "bin/cminorcc",
+      "maxDuration": 10
+    },
+    "api/health.js": {
+      "includeFiles": "bin/cminorcc"
+    },
+    "api/example.js": {
+      "includeFiles": "examples/*.cm"
+    }
+  },
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    }
+  ]
+}
