@@ -122,15 +122,4 @@ Exit codes: **0** success, **1** source/I/O/backend failure, **2** command misus
 
 See `docs/Language_Guide.md` for fuller restrictions and `docs/Test_Status.md` for acceptance limitations.
 
-## Vercel deployment
 
-The website can also be deployed on Vercel. The Vercel build compiles the **existing C11 compiler** with GCC, serves `web/` as static files, and runs compiler-stage requests via a small Node.js Function adapter.
-
-- **Build:** `npm run build`
-- **Root Directory:** repository root (not `web/`)
-- **Output Directory:** `public`
-- **Browser API:** `/api/health`, `/api/example`, `/api/compile`
-- **Hosted stages:** validation, tokens, AST, symbols, student IR, LLVM IR.
-- **Assembly:** requires local Linux + LLVM `llc`, not included in hosted Vercel demo.
-
-See [Vercel deploy guide](docs/VERCEL_DEPLOY_BN.md) for the 404 fix, run instructions and limitations.
