@@ -185,8 +185,8 @@ The [test record](docs/Test_Status.md) documents **previous local** results: **4
 
 - [Abu Bokor Siddiq](https://github.com/abs-29)
 - [Shraboni Majumder Borsha](https://github.com/Shraboni2002-mjr)
-- **Tusar Ray**
-- **Chaity Koiry**
+- [Tusar Ray](https://github.com/Tusar232115044)
+- [Chaity Koiry](https://github.com/Chaitykoiry/)
 
 All four team members contributed equally to this project.
 
