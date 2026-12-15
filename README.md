@@ -190,4 +190,4 @@ The [test record](docs/Test_Status.md) documents **previous local** results: **4
 
 All four team members contributed equally to this project.
 
-The project follows the instructor's [C Minor Compiler SRS v1.0](https://github.com/imusshas/compiler-construction/blob/main/project/C_Minor_Compiler_SRS_v1_0.pdf). Development involved **AI assistance**; acknowledge assistance according to course rules. Read [Academic Integrity](docs/Academic_Integrity.md) before academic submission.
+The project follows the instructor's [C Minor Compiler SRS v1.0](https://github.com/imusshas/compiler-construction/blob/main/project/C_Minor_Compiler_SRS_v1_0.pdf).
