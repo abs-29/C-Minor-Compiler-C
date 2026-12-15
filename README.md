@@ -1,41 +1,69 @@
-# C Minor Compiler — C11 Implementation
+# C Minor Studio
+### A C11 compiler for the C Minor teaching language
 
-A small educational compiler for the **C Minor** language, implemented in **ISO C11** for a Compiler Construction course. It checks source code, builds an abstract syntax tree and a student-defined intermediate representation, then lowers that IR to LLVM IR. On a compatible Linux machine, LLVM `llc` can generate x86-64 assembly for linking into an executable.
+[![C11](https://img.shields.io/badge/Compiler-C11-2f7d32?style=flat-square)](src/)
+[![LLVM IR](https://img.shields.io/badge/Backend-LLVM%20IR-4d6ca3?style=flat-square)](src/llvm.c)
+[![Platform](https://img.shields.io/badge/Native%20target-Linux%20x86--64-555?style=flat-square)](#native-executable-linux)
+[![Project](https://img.shields.io/badge/Project-Compiler%20Construction-303030?style=flat-square)](docs/Developer_Report.md)
 
-**[Online compiler playground](https://c-minor-compiler-c.vercel.app/)** · **[Original course SRS (v1.0)](https://github.com/imusshas/compiler-construction/blob/main/project/C_Minor_Compiler_SRS_v1_0.pdf)** · **[Bangla UI guide](docs/WEB_UI_BN.md)**
+**C Minor Studio** is an educational compiler and interactive code playground built for a Compiler Construction project. The compiler is implemented in **ISO C11**. It accepts a restricted subset of C, checks source code, produces an abstract syntax tree (AST) and a separate student-designed intermediate representation (IR), and lowers that IR to textual LLVM IR. With the LLVM `llc` backend on Linux x86-64, the project can produce assembly for an executable.
 
-> **Scope:** C Minor is a teaching-language subset, **not** the complete C programming language. The compiler core is written in C; the optional browser interface uses HTML/CSS/JavaScript and the Vercel hosting adapter uses Node.js.
+[**Try the Web Playground**](https://c-minor-compiler-c.vercel.app/) · [**Source Code**](src/) · [**Course SRS v1.0**](https://github.com/imusshas/compiler-construction/blob/main/project/C_Minor_Compiler_SRS_v1_0.pdf) · [**Bangla Run Guide**](HOW_TO_RUN_BN.md)
 
-## Features
+> **Important:** C Minor is **not full C**. The browser-based demo supports compiler inspection stages, but hosted Vercel execution does **not** produce native assembly. The C compiler core remains in C; JavaScript is used only for the website and hosted API adapter.
 
-- Handwritten lexer: tokens, comments, source locations and lexical errors.
-- Recursive-descent parser that constructs an **AST**.
-- Semantic checks for variables, nested scopes, function declarations/calls, return types and loop controls.
-- Independent **student IR** with arithmetic, assignments, branches, labels, calls and returns.
-- Student-written IR-to-LLVM IR translation, using signed 32-bit integers.
-- LLVM `llc` assembly generation for **Linux x86-64**, followed by GCC assembly/linking.
-- CLI diagnostics and inspection modes; browser editor with samples and compiler-stage output.
+## Table of contents
 
-### Compilation pipeline
+- [What it does](#what-it-does)
+- [Quick start](#quick-start)
+- [Try a sample program](#try-a-sample-program)
+- [Native executable (Linux)](#native-executable-linux)
+- [Web deployment](#web-deployment)
+- [Project structure](#project-structure)
+- [Tests and limitations](#tests-and-limitations)
+- [Contributors and academic notes](#contributors-and-academic-notes)
 
-```text
-C Minor source (.cm / .c)
-    -> Lexer -> Tokens
-    -> Parser -> AST
-    -> Semantic analysis -> Symbol table
-    -> Student three-address IR
-    -> LLVM IR (.ll)
-    -> LLVM llc -> x86-64 assembly (.s)
-    -> GNU assembler + linker -> executable
+## What it does
+
+| Compiler stage | Implementation | Result |
+| --- | --- | --- |
+| **Lexical analysis** | `src/lexer.c` | Tokens and source locations |
+| **Syntax analysis** | `src/parser.c` | Recursive-descent parsing and AST |
+| **Semantic analysis** | `src/semantics.c` | Scope, symbol, type and function checks |
+| **Student IR** | `src/ir.c` | Three-address-style instructions and control flow |
+| **LLVM lowering** | `src/llvm.c` | Textual LLVM IR (`.ll`) |
+| **Native backend** | LLVM `llc` + GCC | Linux x86-64 assembly, object and executable |
+
+```mermaid
+flowchart TD
+    A["C Minor source (.cm / .c)"] --> B["Lexer → Tokens"]
+    B --> C["Parser → AST"]
+    C --> D["Semantic checks → Symbols"]
+    D --> E["Student IR"]
+    E --> F["LLVM IR (.ll)"]
+    F --> G["LLVM llc → Assembly (.s)"]
+    G --> H["Assembler + Linker → Executable"]
 ```
 
-The compiler never sends C Minor source to GCC/Clang as ordinary C. GCC builds **this compiler** and assembles/links its generated assembly; LLVM `llc` handles machine-code lowering.
+**Supported:** signed 32-bit `int`, `void` functions, prototypes and recursion (up to six parameters), nested local scopes, `if/else`, `while`, `for`, `break`, `continue`, `return`, arithmetic, comparisons, assignments, and short-circuit `&&` / `||`.
 
-## Run the browser interface locally
+**Not supported:** preprocessing (`#include` / `#define`), global variables, arrays, pointers, strings, floats, `printf`, `++` and other full-C features. The compulsory observable program result is the process **exit status**, not printed output. See the [language guide](docs/Language_Guide.md).
 
-### macOS (VS Code Terminal)
+## Quick start
 
-You need Xcode Command Line Tools (Clang + Make).
+### Option A — Online playground
+
+Open **[C Minor Studio on Vercel](https://c-minor-compiler-c.vercel.app/)**. Paste a C Minor program into the editor, choose a stage, and run it.
+
+| Available online | Requires Linux + LLVM |
+| --- | --- |
+| Validation, Tokens, AST, Symbols, Student IR, LLVM IR | Assembly (`.s`) and native executable |
+
+Hosted source is sent to a temporary serverless compiler process. **Do not submit passwords, proprietary code or secrets.**
+
+### Option B — Run locally on macOS
+
+In VS Code Terminal (Xcode Command Line Tools / Clang and Make required):
 
 ```bash
 git clone https://github.com/abs-29/C-Minor-Compiler-C.git
@@ -44,9 +72,9 @@ make ui CC=clang
 ./webui
 ```
 
-Open **http://127.0.0.1:8787**. Keep the Terminal running; stop it with **Ctrl+C**.
+Open **http://127.0.0.1:8787**. Leave the Terminal open while using the UI; press **Ctrl+C** to stop the server.
 
-### Ubuntu / Linux / WSL2
+### Option C — Run locally on Ubuntu / WSL2 Linux
 
 ```bash
 sudo apt update
@@ -57,11 +85,29 @@ make ui
 ./webui
 ```
 
-The local C HTTP server (`src/webui.c`) invokes the real `cminorcc` binary. See [local UI details](docs/WEB_UI_BN.md) and the [Bangla terminal guide](HOW_TO_RUN_BN.md).
+Open **http://127.0.0.1:8787**. For the command-line compiler, run `make` (or `make CC=clang` on macOS) and use `./cminorcc`.
 
-## Compile and inspect source from Terminal
+The local UI server, `src/webui.c`, is also written in C11. The website frontend uses plain HTML, CSS and JavaScript. [Local UI instructions →](docs/WEB_UI_BN.md)
 
-Build the compiler (`make` on Linux; `make CC=clang` on Mac), then:
+## Try a sample program
+
+Paste this into the editor or save it as a `.cm` file:
+
+```c
+int add(int a, int b) {
+    return a + b;
+}
+
+int main(void) {
+    int total = add(10, 20);
+    if (total == 30) {
+        return 0;
+    }
+    return 1;
+}
+```
+
+Then check it from your project directory:
 
 ```bash
 ./cminorcc --check examples/B1_precedence.cm
@@ -72,11 +118,14 @@ Build the compiler (`make` on Linux; `make CC=clang` on Mac), then:
 ./cminorcc --emit-backend-ir examples/B3_loops.cm -o demo.ll
 ```
 
-Successful validation prints `Source checks passed`.
+Valid source returns **`Source checks passed`** when using `--check`. A syntax or semantic error instead produces diagnostic output. A successful native execution of the sample above exits with code `0`; the language does not provide `printf`.
 
-To generate **Linux x86-64 assembly and an executable**, run the following on Linux/WSL/Docker with `llc` and GCC available:
+## Native executable (Linux)
+
+On a Linux x86-64 machine with LLVM `llc` and GCC installed:
 
 ```bash
+llc --version
 ./cminorcc examples/B3_loops.cm -o demo.s
 gcc -c demo.s -o demo.o
 gcc -no-pie demo.o -o demo
@@ -84,58 +133,55 @@ gcc -no-pie demo.o -o demo
 echo $?
 ```
 
-The sample is expected to exit with status `0`. Native Linux ELF executables cannot be run directly on macOS.
+The included `B3_loops.cm` acceptance example is expected to exit with `0`. The compiler uses `llc` to generate `.s`; GCC only assembles and links that output. The original C Minor file is **never** passed to GCC/Clang as a C source file.
 
-## Online demo / Vercel
+**macOS note:** Mac can run the compiler validation and inspection stages, but the SRS's native target is **Linux x86-64 ELF**. Use a Linux VM, Docker Linux/amd64, or WSL2 for native acceptance.
 
-The hosted UI serves `web/` as a static site and calls `api/*.js` serverless handlers. During deployment, `scripts/vercel-build.mjs` compiles the **original C11 compiler** to a binary. The Node.js handlers only adapt HTTP requests to that executable: they **do not implement compiler stages**.
+## Web deployment
 
-- Hosted modes: **Validate, Tokens, AST, Symbols, Student IR, LLVM IR**.
-- **Assembly is intentionally unavailable on Vercel** because `llc` is not bundled.
-- The public demo sends submitted source to the server for temporary processing. **Do not paste secrets or private source code.**
-- Vercel settings: project root `./`, build `npm run build`, output `public`, branch `main`.
+Vercel hosts the static interface and provides serverless handlers for compilation requests. Its build script compiles the original C11 compiler into a native binary. The **Node.js adapter does not replace the lexer, parser, semantic analyzer or IR generator.**
 
-For setup and 404 troubleshooting, see [Vercel deployment guide](docs/VERCEL_DEPLOY_BN.md).
+| Configuration | Value |
+| --- | --- |
+| Root Directory | Repository root (`./`) |
+| Framework | Other / no preset |
+| Build command | `npm run build` |
+| Output directory | `public` |
+| Production branch | `main` |
 
-## Supported C Minor subset
-
-`int` expressions and variables; `void` functions; `int main(void)`; compatible prototypes; function calls and recursion (up to six parameters); nested scopes and shadowing; `if/else`, `while`, `for`, `break`, `continue`, `return`; arithmetic, comparisons, assignments and short-circuit `&&` / `||`.
-
-**Not supported:** `#include`/`#define`, globals, `printf`, strings, arrays, pointers, floating-point values, `++`, or the full C standard. C Minor uses the `main` return value/exit status for observable results.
-
-See [Language Guide](docs/Language_Guide.md) for details.
+Deployment source: `vercel.json`, `package.json`, `scripts/vercel-build.mjs` and `api/`. See [Vercel deployment and 404 troubleshooting](docs/VERCEL_DEPLOY_BN.md). LLVM `llc` is not included in the hosted serverless runtime, so it only supports inspection stages.
 
 ## Project structure
 
-| Path | Purpose |
-| --- | --- |
-| `src/lexer.c`, `src/parser.c`, `src/semantics.c` | Compiler frontend |
-| `src/ir.c`, `src/llvm.c` | Student IR and LLVM lowering |
-| `src/main.c`, `src/common.h` | CLI, shared structures and diagnostics |
-| `src/webui.c` | Optional C11 local HTTP server |
-| `web/` | HTML, CSS and JavaScript editor |
-| `api/`, `scripts/`, `vercel.json` | Hosted compiler adapter and deployment |
-| `examples/` | Four SRS acceptance examples |
-| `tests/` | Positive, negative, mutation, boundary, UI and API tests |
-| `docs/` | SRS traceability, developer report, guides and viva |
-| `evidence/` | Selected stage outputs and local validation evidence |
-
-## Testing and verification
-
-```bash
-make check           # On Linux with GNU coreutils 'timeout'
-make web-check       # Local web UI smoke tests
-npm run build        # Build hosted UI + actual C compiler
-npm run test:vercel  # Test the serverless API adapter
+```text
+src/           C11 compiler stages and local C web server
+web/           Browser editor (HTML / CSS / JavaScript)
+api/           Vercel serverless adapter for the actual C binary
+scripts/       Vercel build script
+examples/      Four course-SRS acceptance programs
+tests/         Positive, negative, boundary, mutation, UI and API tests
+docs/          Architecture, SRS traceability, run guides and viva notes
+evidence/      Selected historical local test evidence
+Makefile       Compiler and local UI build/test commands
+vercel.json    Hosted application configuration
 ```
 
-The [verification record](docs/Test_Status.md) reports previous local results: **40/40 positive** and **49/49 negative** source cases, **5/5 boundary** cases, and **100/100 separately executed invalid inputs**. Forty positive LLVM IR programs also passed **development-only** Clang-based execution. These are historical test records, **not a claim that this commit was freshly retested**.
+## Tests and limitations
 
-**Important limitation:** The required LLVM `llc` → `.s` → `.o` → native Linux executable acceptance path was **not verified in that authoring environment** because `llc` was unavailable. Run it on your own Linux toolchain before claiming complete SRS acceptance.
+```bash
+make check           # Linux with GNU 'timeout'; includes native tests if llc exists
+make web-check       # Local web UI smoke tests
+npm run build        # Hosted build, including the C compiler
+npm run test:vercel  # Serverless adapter tests
+```
 
-## Contributors and acknowledgements
+The [test record](docs/Test_Status.md) documents **previous local** results: **40/40 positive source tests**, **49/49 negative source tests**, **5/5 boundary cases**, **100/100 malformed-input runs**, and **40/40 development-only LLVM IR executions using Clang**. These are **historical results**, not fresh tests of the latest commit.
 
-- [Abu Bokor Siddiq (abs-29)](https://github.com/abs-29) — repository and project work.
-- [Shraboni Majumder Borsha (Shraboni2002-mjr)](https://github.com/Shraboni2002-mjr) — README contribution ([commit](https://github.com/abs-29/C-Minor-Compiler-C/commit/955020cb9a2441712ed5407a80ec60524a4b0a88)).
+**Pending verification:** The full SRS-required `llc → .s → .o → native Linux executable` path and final instructor acceptance have **not** been independently confirmed in the authoring environment that lacked `llc`. Running tests on the final toolchain is still necessary.
 
-The project uses the instructor's C Minor SRS and its normative sample programs. Development involved AI assistance; follow the course disclosure policy and read [Academic Integrity](docs/Academic_Integrity.md) before submission.
+## Contributors and academic notes
+
+- [Abu Bokor Siddiq](https://github.com/abs-29) — repository owner and compiler project work.
+- [Shraboni Majumder Borsha](https://github.com/Shraboni2002-mjr) — [README contribution](https://github.com/abs-29/C-Minor-Compiler-C/commit/955020cb9a2441712ed5407a80ec60524a4b0a88).
+
+The project follows the instructor's [C Minor Compiler SRS v1.0](https://github.com/imusshas/compiler-construction/blob/main/project/C_Minor_Compiler_SRS_v1_0.pdf). Development involved **AI assistance**; acknowledge assistance according to course rules. Read [Academic Integrity](docs/Academic_Integrity.md) before academic submission.
